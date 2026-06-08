@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>New Wave Inventory · Proposal</title>
+<meta name="description" content="Custom inventory management system proposal for New Wave Innovations" />
+<meta name="robots" content="noindex" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css" />
+<style>
+:root{
+  --bg-page:#ECECEA;
+  --bg-primary:#FFFFFF;
+  --bg-secondary:#F4F4F3;
+  --bg-tertiary:#EBEBE9;
+  --bg-success:#EAF3DE;
+  --text-primary:#1A1A1A;
+  --text-secondary:#5E5E5B;
+  --text-tertiary:#9E9E9B;
+  --text-success:#173404;
+  --border-tertiary:rgba(0,0,0,0.08);
+  --border-secondary:rgba(0,0,0,0.16);
+  --font-sans:'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono:'IBM Plex Mono', ui-monospace, monospace;
+  --border-radius-md:6px;
+  --border-radius-lg:10px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg-page);color:var(--text-primary);font-family:var(--font-sans);font-size:14px;-webkit-font-smoothing:antialiased;line-height:1.5}
+.page{max-width:760px;margin:0 auto;padding:24px 16px 60px}
+.page-header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:18px;padding-bottom:14px;border-bottom:0.5px solid var(--border-secondary);gap:12px;flex-wrap:wrap}
+.page-header .brand{font-family:var(--font-mono);font-size:12px;letter-spacing:0.04em;color:var(--text-secondary);text-transform:uppercase}
+.page-header .brand strong{color:var(--text-primary);font-weight:500}
+.page-header .meta{font-size:11px;color:var(--text-tertiary);font-family:var(--font-mono);letter-spacing:0.04em;text-transform:uppercase}
+.proposal-banner{background:var(--bg-primary);border:0.5px solid var(--border-tertiary);border-left:2px solid var(--text-primary);border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;padding:10px 14px;margin-bottom:20px;font-size:12px;color:var(--text-secondary);line-height:1.6}
+.proposal-banner strong{color:var(--text-primary);font-weight:500;display:block;margin-bottom:2px;font-size:13px}
+.app-shell{background:var(--bg-primary);border:0.5px solid var(--border-tertiary);border-radius:var(--border-radius-lg);padding:18px 18px 22px;box-shadow:0 1px 0 rgba(0,0,0,0.02)}
+.app{font-family:var(--font-sans);font-size:13px;line-height:1.5;color:var(--text-primary)}
+.app .nav{display:flex;gap:0;border-bottom:0.5px solid var(--border-secondary);margin:0 0 1rem;overflow-x:auto;padding:0;flex-wrap:wrap}
+.app .nav button{background:transparent;border:none;padding:8px 11px;font-size:12px;color:var(--text-secondary);cursor:pointer;border-bottom:2px solid transparent;border-radius:0;font-weight:400;white-space:nowrap;font-family:var(--font-sans)}
+.app .nav button.active{color:var(--text-primary);border-bottom-color:var(--text-primary);font-weight:500}
+.app .nav button:hover{color:var(--text-primary);background:var(--bg-secondary)}
+.app section{display:block;padding:0}
+.app h2{font-size:18px;font-weight:500;margin:0 0 4px}
+.app .sub{font-size:12px;color:var(--text-tertiary);margin:0 0 1rem}
+.app .stat{background:var(--bg-secondary);border-radius:var(--border-radius-md);padding:10px 12px}
+.app .stat .label{font-size:11px;color:var(--text-secondary);margin-bottom:2px}
+.app .stat .value{font-size:20px;font-weight:500;font-family:var(--font-mono)}
+.app .stat .delta{font-size:11px;color:var(--text-secondary);margin-top:2px}
+.app table{width:100%;border-collapse:collapse;font-size:12px}
+.app th{text-align:left;font-weight:500;padding:6px 8px;color:var(--text-secondary);font-size:11px;letter-spacing:0.04em;border-bottom:0.5px solid var(--border-tertiary)}
+.app td{padding:7px 8px;border-bottom:0.5px solid var(--border-tertiary);vertical-align:middle}
+.app tr:last-child td{border-bottom:none}
+.app .mono{font-family:var(--font-mono);font-size:12px}
+.app .pill{display:inline-block;font-size:11px;padding:2px 7px;border-radius:var(--border-radius-md);font-weight:500;font-family:var(--font-sans);white-space:nowrap}
+.app .pill-ok{background:#EAF3DE;color:#173404}
+.app .pill-low{background:#FAEEDA;color:#412402}
+.app .pill-out{background:#FCEBEB;color:#501313}
+.app .pill-order{background:#E6F1FB;color:#042C53}
+.app .pill-neutral{background:var(--bg-secondary);color:var(--text-secondary)}
+.app .pill-purple{background:#EEEDFE;color:#26215C}
+.app .card{background:var(--bg-primary);border:0.5px solid var(--border-tertiary);border-radius:var(--border-radius-lg);padding:14px;margin-bottom:10px}
+.app .section-title{font-size:13px;font-weight:500;margin:0 0 10px;color:var(--text-primary);display:flex;align-items:center;gap:6px}
+.app .kbd{display:inline-block;font-family:var(--font-mono);font-size:11px;padding:1px 5px;background:var(--bg-secondary);border-radius:3px;color:var(--text-secondary)}
+.app .kanban{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.app .col{background:var(--bg-secondary);border-radius:var(--border-radius-md);padding:7px;min-height:240px}
+.app .col-title{font-size:11px;font-weight:500;color:var(--text-secondary);letter-spacing:0.04em;margin:0 0 8px;display:flex;justify-content:space-between;align-items:center}
+.app .col-count{background:var(--bg-primary);border-radius:8px;padding:1px 6px;font-size:11px;font-family:var(--font-mono)}
+.app .mini{background:var(--bg-primary);border:0.5px solid var(--border-tertiary);border-radius:6px;padding:6px 7px;font-size:11px;margin-bottom:5px;cursor:pointer;transition:border-color 0.15s}
+.app .mini:hover{border-color:var(--border-secondary)}
+.app .mini .h{font-weight:500;font-size:11px;margin-bottom:2px;color:var(--text-primary);line-height:1.3}
+.app .mini .amt{font-family:var(--font-mono);font-size:11px;color:var(--text-primary);font-weight:500}
+.app .mini .meta{color:var(--text-tertiary);display:flex;justify-content:space-between;margin-top:3px;font-size:11px;font-family:var(--font-mono)}
+.app .filter-bar{display:flex;gap:6px;margin-bottom:10px;align-items:center;flex-wrap:wrap}
+.app .filter-bar input,.app .filter-bar select{padding:6px 8px;font-size:12px;border:0.5px solid var(--border-tertiary);border-radius:var(--border-radius-md);background:var(--bg-primary);color:var(--text-primary);font-family:var(--font-sans)}
+.app .login-wrap{max-width:340px;margin:1rem auto;background:var(--bg-primary);border:0.5px solid var(--border-tertiary);border-radius:var(--border-radius-lg);padding:24px}
+.app .login-wrap h3{margin:0 0 4px;font-size:16px;font-weight:500}
+.app .field{margin-bottom:10px}
+.app .field label{display:block;font-size:11px;color:var(--text-secondary);margin-bottom:3px;letter-spacing:0.04em}
+.app .field input{width:100%;padding:7px 10px;font-size:13px;border:0.5px solid var(--border-tertiary);border-radius:var(--border-radius-md);background:var(--bg-secondary);font-family:var(--font-sans);color:var(--text-primary);box-sizing:border-box}
+.app .btn-primary{width:100%;background:var(--text-primary);color:var(--bg-primary);border:none;padding:9px;font-size:13px;font-weight:500;border-radius:var(--border-radius-md);cursor:pointer;margin-top:6px;font-family:var(--font-sans)}
+.app .role-hint{margin-top:14px;padding-top:12px;border-top:0.5px solid var(--border-tertiary);font-size:11px;color:var(--text-tertiary)}
+.app .role-hint .r{display:flex;justify-content:space-between;align-items:center;margin:5px 0}
+.app .sync-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#3B6D11;vertical-align:middle;margin-right:5px}
+.app .ind-badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;padding:4px 9px;background:#EAF3DE;color:#173404;border-radius:var(--border-radius-md);font-weight:500}
+.app .two-col{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.app .info-row{display:flex;justify-content:space-between;padding:5px 0;font-size:12px;border-bottom:0.5px solid var(--border-tertiary)}
+.app .info-row:last-child{border:none}
+.app .info-row .k{color:var(--text-secondary)}
+.app .info-row .v{font-family:var(--font-mono);text-align:right}
+.app .header-row{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;gap:10px;flex-wrap:wrap}
+.app .chart{display:flex;align-items:flex-end;gap:4px;height:80px;padding:8px 0}
+.app .bar{flex:1;background:var(--text-primary);border-radius:2px;opacity:0.8;min-height:4px}
+.app .chart-axis{display:flex;gap:4px;font-size:11px;color:var(--text-tertiary);margin-top:2px;border-top:0.5px solid var(--border-tertiary);padding-top:4px;font-family:var(--font-mono)}
+.app .chart-axis span{flex:1;text-align:center}
+.app .grid-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.app .product-hero{display:flex;gap:12px;align-items:flex-start;padding:14px;background:var(--bg-primary);border:0.5px solid var(--border-tertiary);border-radius:var(--border-radius-lg);margin-bottom:10px}
+.app .product-hero .ph-img{width:60px;height:60px;background:var(--bg-secondary);border-radius:var(--border-radius-md);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--text-tertiary)}
+.app .product-hero h3{margin:0 0 2px;font-size:15px;font-weight:500}
+.app .product-hero .ph-sku{font-family:var(--font-mono);font-size:12px;color:var(--text-secondary)}
+.app .product-hero .ph-meta{margin-top:6px;display:flex;gap:6px;flex-wrap:wrap}
+.app .activity-row{display:grid;grid-template-columns:1fr auto auto;gap:8px;padding:6px 0;border-bottom:0.5px solid var(--border-tertiary);font-size:12px;align-items:center}
+.app .activity-row:last-child{border:none}
+.app .activity-row .ar-meta{color:var(--text-tertiary);font-size:11px;text-align:right;font-family:var(--font-mono)}
+.app .activity-row .ar-amt{font-family:var(--font-mono);font-size:11px;font-weight:500}
+.app .qb-status{display:flex;gap:14px;align-items:center;padding:14px;background:#EAF3DE;border-radius:var(--border-radius-lg);margin-bottom:12px}
+.app .qb-status .qb-icon{width:42px;height:42px;background:#3B6D11;color:#fff;border-radius:var(--border-radius-md);display:flex;align-items:center;justify-content:center;font-weight:500;font-family:var(--font-mono);font-size:12px}
+.app .qb-status .qb-text{flex:1}
+.app .qb-status .qb-text .t{font-size:14px;font-weight:500;color:#173404}
+.app .qb-status .qb-text .s{font-size:12px;color:#27500A;margin-top:2px}
+.app .qb-status .qb-btn{background:#3B6D11;color:#fff;border:none;padding:7px 12px;font-size:12px;border-radius:var(--border-radius-md);font-weight:500;cursor:pointer;font-family:var(--font-sans)}
+.app .sync-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.app .sync-item{background:var(--bg-primary);border:0.5px solid var(--border-tertiary);border-radius:var(--border-radius-md);padding:10px}
+.app .sync-item .si-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.app .sync-item .si-name{font-size:12px;font-weight:500}
+.app .sync-item .si-dir{font-size:11px;color:var(--text-secondary);font-family:var(--font-mono)}
+.app .sync-item .si-count{font-size:11px;color:var(--text-tertiary);margin-top:4px;display:flex;justify-content:space-between;font-family:var(--font-mono)}
+.app .log-row{display:grid;grid-template-columns:80px 1fr 80px;gap:8px;font-size:11px;padding:5px 0;border-bottom:0.5px solid var(--border-tertiary);align-items:center}
+.app .log-row:last-child{border:none}
+.app .log-row .lr-time{color:var(--text-tertiary);font-family:var(--font-mono)}
+.app .log-row .lr-end{text-align:right;color:var(--text-tertiary);font-family:var(--font-mono);font-size:11px}
+.page-footer{margin-top:24px;padding-top:14px;border-top:0.5px solid var(--border-tertiary);font-size:11px;color:var(--text-tertiary);text-align:center;font-family:var(--font-mono);letter-spacing:0.04em}
+.page-footer a{color:var(--text-secondary);text-decoration:none;border-bottom:0.5px solid var(--border-secondary)}
+@media (max-width:580px){
+  .app .two-col{grid-template-columns:1fr}
+  .app .grid-stats{grid-template-columns:repeat(2,1fr)}
+  .app .kanban{grid-template-columns:repeat(2,1fr)}
+  .app .sync-grid{grid-template-columns:1fr}
+  .page{padding:16px 10px 40px}
+  .app-shell{padding:14px 12px 18px}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="page-header">
+  <div class="brand"><strong>New Wave</strong> · inventory system</div>
+  <div class="meta">interactive prototype · v0.1</div>
+</div>
+
+<div class="proposal-banner">
+  <strong>Proposal preview</strong>
+  This is an interactive mockup of a custom inventory management system designed for New Wave Innovations. Data shown is illustrative. Click the tabs below to walk through each screen of the proposed application.
+</div>
+
+<div class="app-shell">
+<div class="app">
+<div class="nav">
+<button data-screen="login">Login</button>
+<button data-screen="dashboard" class="active">Dashboard</button>
+<button data-screen="inventory">Inventory</button>
+<button data-screen="product">Product</button>
+<button data-screen="sales">Sales</button>
+<button data-screen="pos">Purchase orders</button>
+<button data-screen="qb">QuickBooks sync</button>
+</div>
+
+<section id="screen-login">
+<div class="login-wrap">
+<h3>New Wave inventory</h3>
+<p style="margin:0 0 16px;font-size:12px;color:var(--text-secondary)">Internal tool · sign in to continue</p>
+<div class="field"><label>Username</label><input type="text" value="mike" /></div>
+<div class="field"><label>Password</label><input type="password" value="••••••••" /></div>
+<button class="btn-primary">Sign in</button>
+<div class="role-hint">
+<div class="r"><span>Admin</span><span class="kbd">full + user mgmt</span></div>
+<div class="r"><span>Employee</span><span class="kbd">orders + stock</span></div>
+<div class="r"><span>Shop floor</span><span class="kbd">read-only view</span></div>
+</div>
+</div>
+</section>
+
+<section id="screen-dashboard">
+<div class="header-row">
+<div><h2>Dashboard</h2><p class="sub">Thu, June 4 · Mike Reyes · Admin</p></div>
+<div class="ind-badge"><span class="sync-dot"></span>QuickBooks synced · 2 min ago</div>
+</div>
+<div class="grid-stats">
+<div class="stat"><div class="label">open sales orders</div><div class="value">12</div><div class="delta">3 awaiting payment</div></div>
+<div class="stat"><div class="label">open POs</div><div class="value">7</div><div class="delta">2 partial received</div></div>
+<div class="stat"><div class="label">low stock items</div><div class="value">14</div><div class="delta">6 below reorder</div></div>
+<div class="stat"><div class="label">revenue · 7d</div><div class="value">$8,420</div><div class="delta">+12% vs prev</div></div>
+</div>
+<div class="two-col">
+<div class="card">
+<div class="section-title"><i class="ti ti-alert-triangle" aria-hidden="true"></i>Needs reorder</div>
+<table>
+<tr><td class="mono">PVC-150-10</td><td>1.5" PVC sch 40</td><td><span class="pill pill-out">0 / 20</span></td></tr>
+<tr><td class="mono">FIT-EL90-1</td><td>1" elbow 90°</td><td><span class="pill pill-low">4 / 25</span></td></tr>
+<tr><td class="mono">GEN-MOT-5HP</td><td>5HP motor</td><td><span class="pill pill-low">1 / 3</span></td></tr>
+<tr><td class="mono">VAL-BAL-1</td><td>1" ball valve</td><td><span class="pill pill-low">8 / 20</span></td></tr>
+<tr><td class="mono">HOS-RUB-50</td><td>50ft rubber hose</td><td><span class="pill pill-low">2 / 6</span></td></tr>
+</table>
+</div>
+<div class="card">
+<div class="section-title"><i class="ti ti-chart-bar" aria-hidden="true"></i>Sales · last 14 days</div>
+<div class="chart">
+<div class="bar" style="height:30%"></div><div class="bar" style="height:45%"></div><div class="bar" style="height:25%"></div><div class="bar" style="height:60%"></div><div class="bar" style="height:40%"></div><div class="bar" style="height:55%"></div><div class="bar" style="height:35%"></div><div class="bar" style="height:70%"></div><div class="bar" style="height:50%"></div><div class="bar" style="height:65%"></div><div class="bar" style="height:45%"></div><div class="bar" style="height:80%"></div><div class="bar" style="height:55%"></div><div class="bar" style="height:75%"></div>
+</div>
+<div class="chart-axis"><span>May 22</span><span>May 28</span><span>Jun 4</span></div>
+<div style="margin-top:8px;padding-top:6px;border-top:0.5px solid var(--border-tertiary);font-size:12px;display:flex;justify-content:space-between">
+<span style="color:var(--text-secondary)">Avg / day</span><span class="mono" style="font-weight:500">$601</span>
+</div>
+</div>
+</div>
+<div class="card">
+<div class="section-title"><i class="ti ti-clock" aria-hidden="true"></i>Recent activity</div>
+<table>
+<tr><td class="mono" style="width:80px">SO-1042</td><td>Quick Splash Car Wash</td><td><span class="pill pill-ok">Shipped</span></td><td style="color:var(--text-tertiary);font-size:11px;text-align:right;font-family:var(--font-mono)">12 min ago</td></tr>
+<tr><td class="mono">PO-0218</td><td>US Plastic Corp</td><td><span class="pill pill-low">Partial · 40/50</span></td><td style="color:var(--text-tertiary);font-size:11px;text-align:right;font-family:var(--font-mono)">1h ago</td></tr>
+<tr><td class="mono">SO-1041</td><td>AutoBath Express</td><td><span class="pill pill-order">Invoiced · $1,840</span></td><td style="color:var(--text-tertiary);font-size:11px;text-align:right;font-family:var(--font-mono)">3h ago</td></tr>
+<tr><td class="mono">SO-1040</td><td>Bubble Bay Wash</td><td><span class="pill pill-purple">Quote accepted</span></td><td style="color:var(--text-tertiary);font-size:11px;text-align:right;font-family:var(--font-mono)">5h ago</td></tr>
+<tr><td class="mono">PO-0217</td><td>Grainger</td><td><span class="pill pill-ok">Received</span></td><td style="color:var(--text-tertiary);font-size:11px;text-align:right;font-family:var(--font-mono)">Yesterday</td></tr>
+</table>
+</div>
+</section>
+
+<section id="screen-inventory">
+<div class="header-row">
+<div><h2>Inventory</h2><p class="sub">1,247 items · 14 below reorder · last updated 2 min ago</p></div>
+</div>
+<div class="filter-bar">
+<input type="text" placeholder="Search SKU or name" style="flex:1;min-width:140px" value="" />
+<select><option>All categories</option><option>Raw materials</option><option>Finished goods</option><option>Hardware</option></select>
+<select><option>All stock</option><option>In stock</option><option>Low</option><option>Out of stock</option><option>On order</option></select>
+<select><option>All locations</option><option>Main shop</option><option>Yard storage</option></select>
+</div>
+<div class="card" style="padding:0;overflow:hidden">
+<table>
+<tr><th style="padding-left:14px">SKU</th><th>Item</th><th>Category</th><th style="text-align:right">On hand</th><th>Status</th><th>Vendor</th></tr>
+<tr><td class="mono" style="padding-left:14px">PVC-100-10</td><td>1" PVC pipe, 10ft</td><td>Raw material</td><td class="mono" style="text-align:right">142</td><td><span class="pill pill-ok">In stock</span></td><td>US Plastic Corp</td></tr>
+<tr><td class="mono" style="padding-left:14px">PVC-150-10</td><td>1.5" PVC pipe, 10ft</td><td>Raw material</td><td class="mono" style="text-align:right">0</td><td><span class="pill pill-out">Out</span></td><td>US Plastic Corp</td></tr>
+<tr><td class="mono" style="padding-left:14px">FIT-EL90-1</td><td>1" PVC elbow 90°</td><td>Fitting</td><td class="mono" style="text-align:right">4</td><td><span class="pill pill-low">Low</span></td><td>McMaster-Carr</td></tr>
+<tr><td class="mono" style="padding-left:14px">FIT-TEE-1</td><td>1" PVC tee</td><td>Fitting</td><td class="mono" style="text-align:right">38</td><td><span class="pill pill-ok">In stock</span></td><td>McMaster-Carr</td></tr>
+<tr><td class="mono" style="padding-left:14px">VAL-BAL-1</td><td>1" ball valve, PVC</td><td>Valve</td><td class="mono" style="text-align:right">8</td><td><span class="pill pill-low">Low</span></td><td>Grainger</td></tr>
+<tr><td class="mono" style="padding-left:14px">GEN-MOT-5HP</td><td>5HP electric motor</td><td>Generator part</td><td class="mono" style="text-align:right">1</td><td><span class="pill pill-low">Low</span></td><td>Grainger</td></tr>
+<tr><td class="mono" style="padding-left:14px">GEN-PMP-A2</td><td>A2 pressure pump</td><td>Generator part</td><td class="mono" style="text-align:right">5</td><td><span class="pill pill-ok">In stock</span></td><td>Cat Pumps</td></tr>
+<tr><td class="mono" style="padding-left:14px">HOS-RUB-50</td><td>50ft rubber hose 3/4"</td><td>Hardware</td><td class="mono" style="text-align:right">2</td><td><span class="pill pill-low">Low</span></td><td>Northern Tool</td></tr>
+<tr><td class="mono" style="padding-left:14px">WND-PVC-STD</td><td>Standard PVC wand</td><td>Finished good</td><td class="mono" style="text-align:right">12</td><td><span class="pill pill-ok">In stock</span></td><td>— built —</td></tr>
+<tr><td class="mono" style="padding-left:14px">WND-PVC-XL</td><td>XL PVC wand assembly</td><td>Finished good</td><td class="mono" style="text-align:right">6</td><td><span class="pill pill-order">On order</span></td><td>— built —</td></tr>
+<tr><td class="mono" style="padding-left:14px">GEN-UNIT-5K</td><td>5K generator unit</td><td>Finished good</td><td class="mono" style="text-align:right">3</td><td><span class="pill pill-ok">In stock</span></td><td>— built —</td></tr>
+</table>
+</div>
+<div style="font-size:11px;color:var(--text-tertiary);margin-top:8px;text-align:right;font-family:var(--font-mono)">Showing 11 of 1,247 · <span style="color:var(--text-secondary)">load more</span></div>
+</section>
+
+<section id="screen-product">
+<div class="header-row" style="margin-bottom:10px">
+<div style="font-size:11px;color:var(--text-tertiary);font-family:var(--font-mono)">Inventory › <span style="color:var(--text-secondary)">WND-PVC-XL</span></div>
+</div>
+<div class="product-hero">
+<div class="ph-img"><i class="ti ti-package" style="font-size:28px" aria-hidden="true"></i></div>
+<div style="flex:1">
+<h3>XL PVC wand assembly</h3>
+<div class="ph-sku">WND-PVC-XL · finished good · main shop</div>
+<div class="ph-meta">
+<span class="pill pill-order">On order · 6 / 8</span>
+<span class="pill pill-neutral">Reorder at 5</span>
+<span class="pill pill-neutral">Avg sell · $185</span>
+</div>
+</div>
+</div>
+<div class="two-col">
+<div class="card">
+<div class="section-title"><i class="ti ti-box" aria-hidden="true"></i>Stock & pricing</div>
+<div class="info-row"><span class="k">On hand</span><span class="v">6 units</span></div>
+<div class="info-row"><span class="k">Reserved (open orders)</span><span class="v">3 units</span></div>
+<div class="info-row"><span class="k">Available to sell</span><span class="v" style="font-weight:500">3 units</span></div>
+<div class="info-row"><span class="k">Reorder point</span><span class="v">5 units</span></div>
+<div class="info-row"><span class="k">Build cost</span><span class="v">$74.20</span></div>
+<div class="info-row"><span class="k">Sell price</span><span class="v">$185.00</span></div>
+<div class="info-row"><span class="k">Margin</span><span class="v">$110.80 · 60%</span></div>
+</div>
+<div class="card">
+<div class="section-title"><i class="ti ti-list" aria-hidden="true"></i>Bill of materials</div>
+<table style="font-size:11px">
+<tr><th>Part</th><th style="text-align:right">Qty</th><th style="text-align:right">In stock</th></tr>
+<tr><td class="mono">PVC-150-10</td><td style="text-align:right" class="mono">5 ft</td><td style="text-align:right;color:#A32D2D" class="mono">0 ft</td></tr>
+<tr><td class="mono">FIT-EL90-1</td><td style="text-align:right" class="mono">2</td><td style="text-align:right;color:#BA7517" class="mono">4</td></tr>
+<tr><td class="mono">VAL-BAL-1</td><td style="text-align:right" class="mono">1</td><td style="text-align:right" class="mono">8</td></tr>
+<tr><td class="mono">FIT-TEE-1</td><td style="text-align:right" class="mono">1</td><td style="text-align:right" class="mono">38</td></tr>
+<tr><td class="mono">HRD-TRG-1</td><td style="text-align:right" class="mono">1</td><td style="text-align:right" class="mono">22</td></tr>
+</table>
+<div style="margin-top:8px;padding-top:8px;border-top:0.5px solid var(--border-tertiary);font-size:11px;color:#A32D2D"><i class="ti ti-alert-circle" aria-hidden="true"></i> Cannot build — PVC-150-10 out of stock</div>
+</div>
+</div>
+<div class="card">
+<div class="section-title"><i class="ti ti-history" aria-hidden="true"></i>Recent activity</div>
+<div class="activity-row"><span>Sold · SO-1038</span><span class="ar-amt">−2</span><span class="ar-meta">2 days ago</span></div>
+<div class="activity-row"><span>Built from BOM</span><span class="ar-amt">+4</span><span class="ar-meta">3 days ago</span></div>
+<div class="activity-row"><span>Sold · SO-1031</span><span class="ar-amt">−1</span><span class="ar-meta">5 days ago</span></div>
+<div class="activity-row"><span>Stock adjustment by Mike</span><span class="ar-amt">+1</span><span class="ar-meta">Last week</span></div>
+<div class="activity-row"><span>Sold · SO-1024</span><span class="ar-amt">−3</span><span class="ar-meta">Last week</span></div>
+</div>
+</section>
+
+<section id="screen-sales">
+<div class="header-row">
+<div><h2>Sales orders</h2><p class="sub">12 open · 3 awaiting payment · $14,280 in pipeline</p></div>
+</div>
+<div class="filter-bar">
+<input type="text" placeholder="Search customer or order #" style="flex:1;min-width:140px" value="" />
+<select><option>All customers</option></select>
+<button style="padding:6px 10px;font-size:12px;background:var(--text-primary);color:var(--bg-primary);border:none;border-radius:var(--border-radius-md);font-weight:500;cursor:pointer;font-family:var(--font-sans)"><i class="ti ti-plus" aria-hidden="true"></i> New order</button>
+</div>
+<div class="kanban">
+<div class="col">
+<div class="col-title">Quote<span class="col-count">3</span></div>
+<div class="mini"><div class="h">Bubble Bay Wash</div><div class="amt">$2,140</div><div class="meta"><span>SO-1040</span><span>1d</span></div></div>
+<div class="mini"><div class="h">Sparkle Auto</div><div class="amt">$680</div><div class="meta"><span>SO-1039</span><span>2d</span></div></div>
+<div class="mini"><div class="h">Hydro Shine LLC</div><div class="amt">$3,420</div><div class="meta"><span>SO-1037</span><span>4d</span></div></div>
+</div>
+<div class="col">
+<div class="col-title">Order<span class="col-count">4</span></div>
+<div class="mini"><div class="h">Quick Splash</div><div class="amt">$1,840</div><div class="meta"><span>SO-1043</span><span>4h</span></div></div>
+<div class="mini"><div class="h">AutoBath Express</div><div class="amt">$920</div><div class="meta"><span>SO-1036</span><span>3d</span></div></div>
+<div class="mini"><div class="h">Liberty Wash Co.</div><div class="amt">$2,560</div><div class="meta"><span>SO-1035</span><span>3d</span></div></div>
+<div class="mini"><div class="h">Reno Auto Spa</div><div class="amt">$485</div><div class="meta"><span>SO-1034</span><span>4d</span></div></div>
+</div>
+<div class="col">
+<div class="col-title">Invoiced<span class="col-count">3</span></div>
+<div class="mini"><div class="h">AutoBath Express</div><div class="amt">$1,840</div><div class="meta"><span>SO-1041</span><span>3h</span></div></div>
+<div class="mini"><div class="h">Splash Zone Inc.</div><div class="amt">$720</div><div class="meta"><span>SO-1033</span><span>5d</span></div></div>
+<div class="mini"><div class="h">Mountain Wash</div><div class="amt">$1,210</div><div class="meta"><span>SO-1032</span><span>6d</span></div></div>
+</div>
+<div class="col">
+<div class="col-title">Shipped<span class="col-count">2</span></div>
+<div class="mini"><div class="h">Quick Splash</div><div class="amt">$1,640</div><div class="meta"><span>SO-1042</span><span>12m</span></div></div>
+<div class="mini"><div class="h">Bay Area Wash</div><div class="amt">$2,180</div><div class="meta"><span>SO-1030</span><span>2d</span></div></div>
+</div>
+<div class="col">
+<div class="col-title">Closed<span class="col-count">+24</span></div>
+<div class="mini"><div class="h">Sparkle Auto</div><div class="amt">$890</div><div class="meta"><span>SO-1029</span><span>3d</span></div></div>
+<div class="mini"><div class="h">Hydro Shine</div><div class="amt">$1,520</div><div class="meta"><span>SO-1028</span><span>4d</span></div></div>
+<div class="mini" style="background:var(--bg-secondary);border:none;text-align:center;color:var(--text-tertiary);font-size:11px;padding:6px"><i class="ti ti-dots" aria-hidden="true"></i></div>
+</div>
+</div>
+<div style="margin-top:12px;font-size:11px;color:var(--text-tertiary);display:flex;gap:14px;flex-wrap:wrap"><span><i class="ti ti-corner-up-left" aria-hidden="true"></i> Returns / refunds tab available</span><span><i class="ti ti-file-text" aria-hidden="true"></i> Click any card for full order detail</span></div>
+</section>
+
+<section id="screen-pos">
+<div class="header-row">
+<div><h2>Purchase orders</h2><p class="sub">7 open · 2 partial · $6,890 outstanding</p></div>
+</div>
+<div class="filter-bar">
+<input type="text" placeholder="Search vendor or PO #" style="flex:1;min-width:140px" value="" />
+<select><option>All vendors</option></select>
+<button style="padding:6px 10px;font-size:12px;background:var(--text-primary);color:var(--bg-primary);border:none;border-radius:var(--border-radius-md);font-weight:500;cursor:pointer;font-family:var(--font-sans)"><i class="ti ti-plus" aria-hidden="true"></i> New PO</button>
+</div>
+<div class="kanban">
+<div class="col">
+<div class="col-title">Draft<span class="col-count">2</span></div>
+<div class="mini"><div class="h">US Plastic Corp</div><div class="amt">$1,240</div><div class="meta"><span>PO-0221</span><span>2h</span></div></div>
+<div class="mini"><div class="h">McMaster-Carr</div><div class="amt">$680</div><div class="meta"><span>PO-0220</span><span>4h</span></div></div>
+</div>
+<div class="col">
+<div class="col-title">Sent<span class="col-count">2</span></div>
+<div class="mini"><div class="h">Grainger</div><div class="amt">$2,180</div><div class="meta"><span>PO-0219</span><span>1d</span></div></div>
+<div class="mini"><div class="h">Cat Pumps</div><div class="amt">$960</div><div class="meta"><span>PO-0216</span><span>3d</span></div></div>
+</div>
+<div class="col">
+<div class="col-title">Partial<span class="col-count">2</span></div>
+<div class="mini"><div class="h">US Plastic Corp</div><div class="amt">$840</div><div class="meta"><span>PO-0218</span><span>40/50</span></div></div>
+<div class="mini"><div class="h">Northern Tool</div><div class="amt">$520</div><div class="meta"><span>PO-0215</span><span>6/10</span></div></div>
+</div>
+<div class="col">
+<div class="col-title">Received<span class="col-count">1</span></div>
+<div class="mini"><div class="h">Grainger</div><div class="amt">$1,470</div><div class="meta"><span>PO-0217</span><span>Yest</span></div></div>
+</div>
+<div class="col">
+<div class="col-title">Closed<span class="col-count">+18</span></div>
+<div class="mini"><div class="h">McMaster-Carr</div><div class="amt">$340</div><div class="meta"><span>PO-0214</span><span>3d</span></div></div>
+<div class="mini"><div class="h">US Plastic Corp</div><div class="amt">$1,120</div><div class="meta"><span>PO-0213</span><span>5d</span></div></div>
+<div class="mini" style="background:var(--bg-secondary);border:none;text-align:center;color:var(--text-tertiary);font-size:11px;padding:6px"><i class="ti ti-dots" aria-hidden="true"></i></div>
+</div>
+</div>
+<div style="margin-top:12px;font-size:11px;color:var(--text-tertiary);display:flex;gap:14px;flex-wrap:wrap"><span><i class="ti ti-link" aria-hidden="true"></i> Tracking links available per PO</span><span><i class="ti ti-star" aria-hidden="true"></i> Preferred vendors marked in vendor list</span></div>
+</section>
+
+<section id="screen-qb">
+<div class="header-row">
+<div><h2>QuickBooks sync</h2><p class="sub">Connected to QuickBooks Online · New Wave Innovations Inc.</p></div>
+</div>
+<div class="qb-status">
+<div class="qb-icon">QB</div>
+<div class="qb-text">
+<div class="t"><span class="sync-dot"></span>Connected & syncing</div>
+<div class="s">Last successful sync · 2 minutes ago · no errors</div>
+</div>
+<button class="qb-btn">Sync now</button>
+</div>
+<div class="card">
+<div class="section-title"><i class="ti ti-arrows-exchange" aria-hidden="true"></i>What syncs and where</div>
+<div class="sync-grid">
+<div class="sync-item">
+<div class="si-head"><span class="si-name">Items / products</span><span class="si-dir">QB → app</span></div>
+<div style="font-size:11px;color:var(--text-secondary)">QuickBooks is source of truth · 1,247 items</div>
+<div class="si-count"><span>Last pull · 2m ago</span><span>✓ in sync</span></div>
+</div>
+<div class="sync-item">
+<div class="si-head"><span class="si-name">Customers</span><span class="si-dir">QB → app</span></div>
+<div style="font-size:11px;color:var(--text-secondary)">QuickBooks is source of truth · 84 customers</div>
+<div class="si-count"><span>Last pull · 2m ago</span><span>✓ in sync</span></div>
+</div>
+<div class="sync-item">
+<div class="si-head"><span class="si-name">Vendors</span><span class="si-dir">QB → app</span></div>
+<div style="font-size:11px;color:var(--text-secondary)">QuickBooks is source of truth · 31 vendors</div>
+<div class="si-count"><span>Last pull · 2m ago</span><span>✓ in sync</span></div>
+</div>
+<div class="sync-item">
+<div class="si-head"><span class="si-name">Sales orders</span><span class="si-dir">app → QB</span></div>
+<div style="font-size:11px;color:var(--text-secondary)">App creates → QB receives as invoices</div>
+<div class="si-count"><span>3 pushed today</span><span>✓ in sync</span></div>
+</div>
+<div class="sync-item">
+<div class="si-head"><span class="si-name">Purchase orders</span><span class="si-dir">app → QB</span></div>
+<div style="font-size:11px;color:var(--text-secondary)">App creates → QB receives as bills</div>
+<div class="si-count"><span>1 pushed today</span><span>✓ in sync</span></div>
+</div>
+<div class="sync-item">
+<div class="si-head"><span class="si-name">Payments</span><span class="si-dir">QB → app</span></div>
+<div style="font-size:11px;color:var(--text-secondary)">QB tracks payments · app reflects status</div>
+<div class="si-count"><span>Last pull · 2m ago</span><span>✓ in sync</span></div>
+</div>
+</div>
+</div>
+<div class="card">
+<div class="section-title"><i class="ti ti-list-details" aria-hidden="true"></i>Sync log</div>
+<div class="log-row"><span class="lr-time">10:42 am</span><span>Pushed SO-1041 → QB invoice #3284</span><span class="lr-end">✓ 0.4s</span></div>
+<div class="log-row"><span class="lr-time">10:40 am</span><span>Pulled 3 customer updates from QB</span><span class="lr-end">✓ 0.2s</span></div>
+<div class="log-row"><span class="lr-time">10:38 am</span><span>Pushed PO-0219 → QB bill #1182</span><span class="lr-end">✓ 0.5s</span></div>
+<div class="log-row"><span class="lr-time">10:35 am</span><span>Item sync · 4 prices updated</span><span class="lr-end">✓ 0.3s</span></div>
+<div class="log-row"><span class="lr-time">10:30 am</span><span>Scheduled sync · all entities</span><span class="lr-end">✓ 1.2s</span></div>
+</div>
+</section>
+
+</div>
+</div>
+
+<div class="page-footer">
+designed &amp; built by <a href="https://staticdesigns.dev" target="_blank" rel="noopener">staticdesigns.dev</a> · prototype only
+</div>
+
+</div>
+
+<script>
+(function(){
+  var app=document.querySelector('.app');
+  var screens=app.querySelectorAll('section[id^="screen-"]');
+  var btns=app.querySelectorAll('.nav button');
+  function show(name){
+    screens.forEach(function(s){s.style.display=s.id==='screen-'+name?'block':'none';});
+    btns.forEach(function(b){b.classList.toggle('active',b.dataset.screen===name);});
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.screen);});});
+  show('dashboard');
+})();
+</script>
+</body>
+</html>

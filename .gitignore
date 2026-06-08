@@ -1,0 +1,14 @@
+# PyCharm
+.idea/
+*.iml
+
+# macOS
+.DS_Store
+
+# Editor backups
+*.swp
+*.swo
+*~
+
+# OS junk
+Thumbs.db
